@@ -1,46 +1,52 @@
-# Tiny Tapeout project information (Wokwi project)
+# Tiny Tapeout project information
 project:
-  wokwi_id: "481590424223300609" # Set this to the ID of your Wokwi project (the number from the project's URL)
-  title: "tiny tapeout ws" # Project title
-  author: "Sofia Inácio" # Your name
-  discord: "" # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description: "very useful description" # One line description of what your project does
-  language: "Wokwi" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz: 0 # Clock frequency in Hz (or 0 if not applicable)
+  title:        "All-Digital PLL Demonstrator"  # Project title
+  author:       "Sofia Inácio"                  # Your name
+  discord:      ""                              # Your discord username (optional)
+  description:  "Type-II all-digital PLL / frequency synthesizer (FOUT = N x REF) with DIP-selectable loop gains to show stable vs peaking lock"
+  language:     "Verilog"
+  clock_hz:     8192000                         # 8.192 MHz -> internal REF exactly 1 kHz (any clock works, REF = clk/8192)
 
   # How many tiles your design occupies? A single tile is about 167x108 uM.
-  tiles: "1x1" # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
+  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_sofiainacio_adpll"
+
+  # List your project's source files here.
+  # Source files must be in ./src and you must list each source file separately, one per line.
+  source_files:
+    - "project.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  ui[0]: "N bit 0 (multiplier, 0 = 16)"
+  ui[1]: "N bit 1"
+  ui[2]: "N bit 2"
+  ui[3]: "N bit 3"
+  ui[4]: "KP_SEL bit 0 (proportional gain 1/2,1/4,1/8,1/16)"
+  ui[5]: "KP_SEL bit 1"
+  ui[6]: "KI_SEL bit 0 (integral gain 1/16,1/64,1/256,1/1024)"
+  ui[7]: "KI_SEL bit 1"
 
   # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[0]: "FOUT (synthesized clock, N x REF)"
+  uo[1]: "FB (FOUT divided by N)"
+  uo[2]: "REF (reference in use)"
+  uo[3]: "LOCK"
+  uo[4]: "SLIP (phase detector saturated)"
+  uo[5]: "UP (phase error positive, NCO speeding up)"
+  uo[6]: "DAC_F (sigma-delta of frequency word, RC filter)"
+  uo[7]: "DAC_E (sigma-delta of phase error, RC filter)"
 
   # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
+  uio[0]: "REF_EXT (in, external reference)"
+  uio[1]: "REF_SEL (in, 0 internal / 1 external, tie low if unused)"
+  uio[2]: "KICK (in, rising edge = half-cycle phase jump)"
+  uio[3]: "KDCO_X2 (in, doubles the DCO gain, tie low if unused)"
+  uio[4]: "FOUT_N (out, inverted FOUT for a piezo)"
+  uio[5]: "TICK (out, loop update strobe, scope trigger)"
   uio[6]: ""
   uio[7]: ""
 
